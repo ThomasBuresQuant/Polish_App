@@ -7,8 +7,14 @@ export default function App() {
 
   return (
     <div style={styles.wrapper}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap');
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+      `}</style>
+
       <div style={styles.menuBar}>
-        <label style={styles.label}>Mode d'exercice :</label>
+        <label style={styles.label}>MODE D'EXERCICE</label>
         <select
           style={styles.select}
           value={mode}
@@ -25,8 +31,8 @@ export default function App() {
 }
 
 const styles = {
-  wrapper: { minHeight: "100vh", background: "#1C2536" },
-  menuBar: { display: "flex", alignItems: "center", gap: 10, padding: "16px 24px", borderBottom: "1px solid #2E3A50" },
-  label: { color: "#8B93A8", fontSize: 13 },
-  select: { background: "#F1EAD6", color: "#22262E", border: "none", borderRadius: 4, padding: "6px 10px", fontSize: 14, cursor: "pointer" },
+  wrapper: { minHeight: "100vh", background: "#1C2536", fontFamily: "'Inter', sans-serif" },
+  menuBar: { display: "flex", alignItems: "center", gap: "12px", padding: "16px 24px", borderBottom: "1px solid #2E3A50" },
+  label: { color: "#8B93A8", fontSize: "11px", letterSpacing: "0.14em", fontWeight: 600 },
+  select: { background: "#F1EAD6", color: "#22262E", border: "none", borderRadius: "4px", padding: "6px 10px", fontSize: "14px", cursor: "pointer", fontFamily: "'Inter', sans-serif" },
 };
