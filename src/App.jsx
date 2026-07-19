@@ -1,52 +1,32 @@
-import React, { useState, useEffect } from "react";
-import { loadCards, saveCards } from "./cards";
-import { reviewCard, Rating } from "./fsrs";
+import React, { useState } from "react";
+import Flashcards from "./Flashcards";
+import FillBlank from "./FillBlank";
 
 export default function App() {
-  const [cards, setCards] = useState([]);
-  const [flipped, setFlipped] = useState(false);
-
-  useEffect(() => { setCards(loadCards()); }, []);
-
-  const now = new Date();
-  const dueCards = cards.filter((c) => new Date(c.fsrsState.due) <= now);
-  const current = dueCards[0];
-
-  const rate = (rating) => {
-    const idx = cards.indexOf(current);
-    const updated = [...cards];
-    updated[idx] = { ...current, fsrsState: reviewCard(current.fsrsState, rating) };
-    setCards(updated);
-    saveCards(updated);
-    setFlipped(false);
-  };
-
-  if (!current) {
-    return <div style={styles.page}><p style={{ color: "#F1EAD6" }}>Aucune carte à réviser pour l'instant 🎉</p></div>;
-  }
+  const [mode, setMode] = useState("flashcards");
 
   return (
-    <div style={styles.page}>
-      <p style={{ color: "#8B93A8" }}>{dueCards.length} carte(s) à réviser</p>
-      <div style={styles.card} onClick={() => setFlipped(!flipped)}>
-        <h1 style={styles.word}>{flipped ? current.fr : current.pl}</h1>
-        {flipped && <p style={{ color: "#8B8467" }}>{current.example} — {current.exampleFr}</p>}
+    <div style={styles.wrapper}>
+      <div style={styles.menuBar}>
+        <label style={styles.label}>Mode d'exercice :</label>
+        <select
+          style={styles.select}
+          value={mode}
+          onChange={(e) => setMode(e.target.value)}
+        >
+          <option value="flashcards">Flashcards</option>
+          <option value="fillblank">Phrases à trou</option>
+        </select>
       </div>
-      {flipped && (
-        <div style={styles.buttons}>
-          <button onClick={() => rate(Rating.Again)}>Again</button>
-          <button onClick={() => rate(Rating.Hard)}>Hard</button>
-          <button onClick={() => rate(Rating.Good)}>Good</button>
-          <button onClick={() => rate(Rating.Easy)}>Easy</button>
-        </div>
-      )}
+
+      {mode === "flashcards" ? <Flashcards /> : <FillBlank />}
     </div>
   );
 }
 
 const styles = {
-  page: { minHeight: "100vh", background: "#1C2536", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "sans-serif", gap: 20 },
-  card: { background: "#F1EAD6", padding: 40, borderRadius: 8, cursor: "pointer", minWidth: 280, textAlign: "center" },
-  word: { fontSize: 32, margin: 0 },
-  buttons: { display: "flex", gap: 10 },
+  wrapper: { minHeight: "100vh", background: "#1C2536" },
+  menuBar: { display: "flex", alignItems: "center", gap: 10, padding: "16px 24px", borderBottom: "1px solid #2E3A50" },
+  label: { color: "#8B93A8", fontSize: 13 },
+  select: { background: "#F1EAD6", color: "#22262E", border: "none", borderRadius: 4, padding: "6px 10px", fontSize: 14, cursor: "pointer" },
 };
