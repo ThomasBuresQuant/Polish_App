@@ -3,7 +3,14 @@ import Flashcards from "./Flashcards";
 import FillBlank from "./FillBlank";
 
 export default function App() {
-  const [mode, setMode] = useState("flashcards");
+  const [mode, setMode] = useState(
+    () => localStorage.getItem("polish-app-mode") || "flashcards"
+  );
+
+  const changeMode = (newMode) => {
+    setMode(newMode);
+    localStorage.setItem("polish-app-mode", newMode);
+  };
 
   return (
     <div style={styles.wrapper}>
@@ -18,7 +25,7 @@ export default function App() {
         <select
           style={styles.select}
           value={mode}
-          onChange={(e) => setMode(e.target.value)}
+          onChange={(e) => changeMode(e.target.value)}
         >
           <option value="flashcards">Flashcards</option>
           <option value="fillblank">Phrases à trou</option>
