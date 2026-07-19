@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { loadCards, saveCards } from "./cards";
 import { reviewCard, Rating } from "./fsrs";
+import { recordCorrectAnswer } from "./gamification";
 
 const RATINGS = [
   { rating: Rating.Again, label: "encore", color: "#B23A48" },
@@ -25,6 +26,7 @@ export default function Flashcards() {
     updated[idx] = { ...card, fsrsState: reviewCard(card.fsrsState, rating) };
     setCards(updated);
     saveCards(updated);
+    if (rating === Rating.Good || rating === Rating.Easy) recordCorrectAnswer();
     setFlipped(false);
   };
 

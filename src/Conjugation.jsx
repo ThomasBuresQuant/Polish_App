@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { VERBS } from "./conjugation";
+import { recordCorrectAnswer } from "./gamification";
 
 function normalize(str) {
   return str.trim().toLowerCase();
@@ -14,7 +15,9 @@ export default function Conjugation() {
   const item = verb.forms[index];
 
   const check = () => {
-    setResult(normalize(input) === normalize(item.form) ? "correct" : "wrong");
+    const correct = normalize(input) === normalize(item.form);
+    setResult(correct ? "correct" : "wrong");
+    if (correct) recordCorrectAnswer();
   };
 
   const next = () => {

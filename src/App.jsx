@@ -4,6 +4,7 @@ import FillBlank from "./FillBlank";
 // Extension explicite : sur un système de fichiers insensible à la casse,
 // "./Conjugation" (.js d'abord) résoudrait vers conjugation.js, le fichier de données.
 import Conjugation from "./Conjugation.jsx";
+import Progress from "./Progress.jsx";
 
 export default function App() {
   const [mode, setMode] = useState(
@@ -33,12 +34,14 @@ export default function App() {
           <option value="flashcards">Flashcards</option>
           <option value="fillblank">Phrases à trou</option>
           <option value="conjugation">Conjugaison</option>
+          <option value="progress">Progression</option>
         </select>
       </div>
 
       {mode === "flashcards" && <Flashcards />}
       {mode === "fillblank" && <FillBlank />}
       {mode === "conjugation" && <Conjugation />}
+      {mode === "progress" && <Progress />}
     </div>
   );
 }

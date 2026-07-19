@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FILL_BLANKS } from "./fillBlanks";
+import { recordCorrectAnswer } from "./gamification";
 
 function normalize(str) {
   return str.trim().toLowerCase();
@@ -26,7 +27,9 @@ export default function FillBlank() {
   const [before, after] = item.sentence.split("___");
 
   const check = () => {
-    setResult(normalize(input) === normalize(item.answer) ? "correct" : "wrong");
+    const correct = normalize(input) === normalize(item.answer);
+    setResult(correct ? "correct" : "wrong");
+    if (correct) recordCorrectAnswer();
   };
 
   const next = () => {
